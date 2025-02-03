@@ -1,17 +1,520 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Portail GIFEN</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        />
+        <style>
+            :root {
+                --primary-color: #1b3668; /* Bleu GIFEN */
+                --secondary-color: #e31e24; /* Rouge GIFEN */
+                --accent-color: #2b6cb0;
+                --background: #f0f4f8;
+                --card-bg: #ffffff;
+                --text-primary: #2d3748;
+                --text-secondary: #4a5568;
+                --button-bg: #f5f5f5; /* Gris clair pour les boutons */
+                --button-hover-color: #1b3668; /* Bleu GIFEN au survol */
+                --description-bg: #f5f5f5; /* Gris clair pour l'accordéon */
+                --button-text-color: #2d3748; /* Couleur du texte plus foncée */
+            }
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css">
-  <title>Vanilla JavaScript App</title>
-</head>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
 
-<body>
-  <main>
-    <h1>Vanilla JavaScript App</h1>
-  </main>
-</body>
+            body {
+                font-family: "Century Gothic", system-ui, sans-serif;
+                background: var(--background);
+                color: var(--text-primary);
+                line-height: 1.6;
+            }
 
+            .hero {
+                background: linear-gradient(
+                    135deg,
+                    var(--primary-color),
+                    var(--secondary-color)
+                );
+                padding: 4rem 2rem 6rem;
+                color: white;
+                text-align: center;
+                position: relative;
+                margin-bottom: 0; /* Suppression de la marge inférieure */
+            }
+
+            .hero::after {
+                display: none; /* Suppression de la forme courbe */
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+                margin-bottom: 0.75rem;
+                font-weight: 700;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+                opacity: 0.9;
+            }
+
+            .search-container {
+                max-width: 1600px;
+                width: 100%;
+                margin: 0 auto 0; /* Réinitialisation des marges à 0 auto */
+                padding: 0 2rem;
+                position: relative;
+                z-index: 10;
+            }
+
+            .search-box {
+                width: 100%;
+                padding: 1.2rem 2rem;
+                border: none;
+                border-radius: 1rem;
+                background: var(--card-bg);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                font-size: 1.2rem;
+                transition: all 0.3s ease;
+                transform: translateY(
+                    -2rem
+                ); /* Déplacement de la barre vers le haut */
+            }
+
+            .search-box:focus {
+                outline: none;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                border: 2px solid var(--secondary-color);
+            }
+
+            .container {
+                max-width: 1600px;
+                margin: 0 auto;
+                padding: 0 2rem;
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .categories {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                margin-top: 2rem;
+                margin-bottom: 4rem;
+                justify-content: center;
+                width: 100%;
+            }
+
+            @media (max-width: 1400px) {
+                .categories {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .category:nth-last-child(-n + 2) {
+                    grid-column: auto;
+                    grid-row: auto;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .categories {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .category {
+                background: var(--card-bg);
+                border-radius: 1rem;
+                overflow: hidden;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                min-width: 300px; /* Retour à la largeur minimale */
+            }
+
+            .category-header {
+                background: var(--primary-color);
+                color: white;
+                padding: 2rem 1.5rem;
+                font-size: 1.4rem;
+                font-weight: 600;
+                text-align: center;
+                border-bottom: 4px solid var(--secondary-color);
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 1rem;
+            }
+
+            .category-icon {
+                font-size: 2rem;
+                color: var(--secondary-color);
+            }
+
+            .category-content {
+                padding: 2rem;
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .link-item {
+                margin-bottom: 1.25rem;
+                position: relative;
+                overflow: visible;
+            }
+
+            .link-button {
+                color: var(--button-text-color);
+                text-decoration: none;
+                font-weight: 500;
+                display: flex;
+                padding: 1rem;
+                border-radius: 0.5rem;
+                background: var(--button-bg);
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+                text-align: left;
+                font-size: 1.1rem;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+            }
+
+            .link-button::after {
+                content: "+";
+                font-size: 1.5rem;
+                font-weight: bold;
+                margin-left: 0.5rem;
+                transition: transform 0.3s ease;
+                color: var(--button-text-color);
+            }
+
+            .link-button.active {
+                background: var(--button-hover-color);
+                color: white;
+            }
+
+            .link-button.active::after {
+                content: "-";
+                color: white;
+            }
+
+            .link-description {
+                position: relative;
+                background: var(--description-bg);
+                color: var(--text-primary);
+                padding: 0;
+                border-radius: 0 0 0.5rem 0.5rem;
+                margin-top: 0;
+                opacity: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                font-size: 0.95rem;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            .link-description.active {
+                opacity: 1;
+                max-height: 200px;
+                margin-top: 0.5rem;
+                padding: 0.75rem;
+            }
+
+            .link-item:hover .link-button {
+                background: var(--button-hover-color);
+                color: white;
+                border-radius: 0.5rem 0.5rem 0 0;
+            }
+
+            .link-item:hover .link-description {
+                opacity: 1;
+                max-height: 200px;
+                padding: 0.75rem;
+                border: 2px solid var(--button-hover-color);
+                border-top: none;
+            }
+
+            .link-item:hover .link-button::after {
+                content: "-";
+                color: white;
+            }
+
+            .hidden {
+                display: none !important;
+            }
+
+            @media (max-width: 768px) {
+                .hero h1 {
+                    font-size: 2.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="hero">
+            <h1>Portail GIFEN</h1>
+            <p>Tous vos outils et ressources en un seul endroit</p>
+        </div>
+
+        <div class="search-container">
+            <input
+                type="text"
+                class="search-box"
+                id="searchBox"
+                placeholder="Rechercher un outil ou une ressource..."
+            />
+        </div>
+
+        <div class="container">
+            <div class="categories" id="categories">
+                <!-- Le contenu sera généré par JavaScript -->
+                <div
+                    class="category"
+                    style="display: flex; justify-content: center"
+                >
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/c/cb/LOGO-GIFEN-Bleu-RVB.png"
+                        alt=""
+                        style="padding: 1rem 2rem 2rem 2rem"
+                        class=""
+                    />
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Définition de la structure des données
+            const categories = [
+                {
+                    title: "Ressources Essentielles",
+                    icon: "fas fa-book",
+                    items: [
+                        {
+                            title: "Livret d'accueil",
+                            description:
+                                "Guide complet pour les nouveaux arrivants",
+                            link: "#",
+                        },
+                        {
+                            title: "Site public GIFEN",
+                            description: "Site web officiel du GIFEN",
+                            link: "https://www.gifen.fr/",
+                        },
+                        {
+                            title: "Espace membre",
+                            description: "Accès à l'espace réservé aux membres",
+                            link: "https://espacemembre.gifen.fr/connexion",
+                        },
+                    ],
+                },
+                {
+                    title: "Outils de Travail",
+                    icon: "fas fa-briefcase",
+                    items: [
+                        {
+                            title: "OODRIVE",
+                            description:
+                                "Plateforme sécurisée pour les documents confidentiels",
+                            link: "#",
+                        },
+                        {
+                            title: "YOOZ",
+                            description:
+                                "Système Yooz pour GIFEN et GIFEN Services",
+                            link: "#",
+                        },
+                        {
+                            title: "Lucca RH",
+                            description: "Gestion des présences et absences",
+                            link: "#",
+                        },
+                        {
+                            title: "Cleemy note de frais",
+                            description: "Gestion des notes de frais",
+                            link: "#",
+                        },
+                        {
+                            title: "CRM",
+                            description:
+                                "Gestion des contacts adhérents et prospects",
+                            link: "#",
+                        },
+                    ],
+                },
+                {
+                    title: "Modèles et Templates",
+                    icon: "fas fa-file-alt",
+                    items: [
+                        {
+                            title: "Trame PowerPoint GIFEN",
+                            description: "Template officiel pour présentations",
+                            link: "#",
+                        },
+                        {
+                            title: "Trame Word GIFEN",
+                            description:
+                                "Template officiel pour documents Word",
+                            link: "#",
+                        },
+                        {
+                            title: "Signatures de mail",
+                            description: "Signatures officielles pour emails",
+                            link: "#",
+                        },
+                        {
+                            title: "Présentation GIFEN",
+                            description: "Présentation officielle du GIFEN",
+                            link: "#",
+                        },
+                    ],
+                },
+                {
+                    title: "Collaboration",
+                    icon: "fas fa-users",
+                    items: [
+                        {
+                            title: "Équipe GIFEN sous TEAMS",
+                            description: "Accès à la bibliothèque commune",
+                            link: "#",
+                        },
+                        {
+                            title: "ODJ RDV Équipe et pilotage",
+                            description:
+                                "Ordres du jour et documents de pilotage",
+                            link: "#",
+                        },
+                        {
+                            title: "Annuaire des permanents",
+                            description:
+                                "Ordres du jour et documents de pilotage",
+                            link: "#",
+                        },
+                        {
+                            title: "Compléter une donnée filière",
+                            description: "Formulaire pour CARTO ou CRM",
+                            link: "#",
+                        },
+                    ],
+                },
+                {
+                    title: "Intelligence Artificielle",
+                    icon: "fas fa-robot",
+                    items: [
+                        {
+                            title: "ChatGPT",
+                            description: "IA conversationnelle d'OpenAI",
+                            link: "#",
+                        },
+                        {
+                            title: "Claude",
+                            description:
+                                "Assistant IA d'Anthropic, alternative à ChatGPT",
+                            link: "#",
+                        },
+                        {
+                            title: "Gemini (Google)",
+                            description: "IA conversationnelle de Google",
+                            link: "#",
+                        },
+                        {
+                            title: "Microsoft Copilot",
+                            description: "Assistant IA de Microsoft",
+                            link: "#",
+                        },
+                    ],
+                },
+            ];
+
+            // Fonction pour générer le HTML des catégories
+            function generateCategoriesHTML() {
+                const categoriesContainer =
+                    document.getElementById("categories");
+                const existingContent = categoriesContainer.innerHTML;
+                categoriesContainer.innerHTML =
+                    categories
+                        .map(
+                            (category) => `
+                <div class="category">
+                    <div class="category-header">
+                        <i class="${category.icon} category-icon"></i>
+                        <h2>${category.title}</h2>
+                    </div>
+                    <div class="category-content">
+                        ${category.items
+                            .map(
+                                (item) => `
+                            <div class="link-item">
+                                <a href="${item.link}" class="link-button" data-title="${item.title}">
+                                    ${item.title}
+                                </a>
+                                <div class="link-description">
+                                    ${item.description}
+                                </div>
+                            </div>
+                        `,
+                            )
+                            .join("")}
+                    </div>
+                </div>
+            `,
+                        )
+                        .join("") + existingContent;
+            }
+
+            // Fonction de recherche améliorée
+            function handleSearch(event) {
+                const searchTerm = event.target.value.toLowerCase().trim();
+                const categories = document.querySelectorAll(".category");
+
+                categories.forEach((category) => {
+                    const categoryTitle = category
+                        .querySelector(".category-header h2")
+                        .textContent.toLowerCase();
+                    const linkItems = category.querySelectorAll(".link-item");
+                    let hasVisibleItems = false;
+
+                    linkItems.forEach((item) => {
+                        const title = item
+                            .querySelector(".link-button")
+                            .dataset.title.toLowerCase();
+                        const description = item
+                            .querySelector(".link-description")
+                            .textContent.toLowerCase();
+
+                        // Recherche dans le titre de la catégorie, le titre du lien et la description
+                        const isMatch =
+                            categoryTitle.includes(searchTerm) ||
+                            title.includes(searchTerm) ||
+                            description.includes(searchTerm);
+
+                        item.classList.toggle("hidden", !isMatch);
+                        if (isMatch) hasVisibleItems = true;
+                    });
+
+                    category.classList.toggle("hidden", !hasVisibleItems);
+                });
+            }
+
+            // Initialisation
+            document.addEventListener("DOMContentLoaded", () => {
+                generateCategoriesHTML();
+                document
+                    .getElementById("searchBox")
+                    .addEventListener("input", handleSearch);
+            });
+        </script>
+    </body>
 </html>
