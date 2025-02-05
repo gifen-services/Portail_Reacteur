@@ -1,9 +1,30 @@
-{"routes": [
- {
- "route": "/*",
- "allowedRoles": ["anonymous"],
- "allowedMethods": ["get", "post", "put", "delete", "options"],
- "allowedForwardedHosts": ["gifen.fr"]
- }
-]
+{
+    "routes": [
+     
+        {
+            "route": "*",
+            "allowedRoles": [ "authenticated" ]
+        }
+    ],
+    "auth": {
+        
+        "identityProviders": {
+            "azureActiveDirectory": {
+                "userDetailsClaim": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+                "registration": {
+                    "openIdIssuer": "https://login.microsoftonline.com/e481fbc8-a859-4941-8550-ea6fec76f3a3",
+                    "clientIdSettingName": "d07afbb3-9fb6-41b9-b399-03e602e9d196",
+                    "clientSecretSettingName": "OeD8Q~WgRyrFouVfypH8l9NJKa3.gMSXDa.nCbRp"
+                },
+                "login": {
+                    "loginParameters": [
+                        "resource=https://graph.microsoft.com"
+                    ]
+                }
+            }
+        }
+    },
+    "globalHeaders": {
+        "Cache-Control": "no-cache"
+    }
 }
