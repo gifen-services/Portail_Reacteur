@@ -1,0 +1,8 @@
+"routes": [
+ {
+ "route": "/*",
+ "allowedRoles": ["anonymous"],
+ "allowedMethods": ["get", "post", "put", "delete", "options"],
+ "allowedForwardedHosts": ["www.yourcustomdomain.com"]
+ }
+]
