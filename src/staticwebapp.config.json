@@ -1,12 +1,9 @@
 {
     "routes": [
         {
-            "route": "/login",
-            "rewrite": "/.auth/login/aad"
-        },
-        {
-            "route": "*",
-            "allowedRoles": [ "authenticated" ]
+            "route": "/*",
+            "allowedRoles": ["authenticated"],
+            "redirect": "/.auth/login/aad?post_login_redirect_uri=/"
         }
     ],
     "auth": {
