@@ -17,7 +17,7 @@
       "redirect": "/login",
       "statusCode": 302
     }
-  }
+  },
 
     "auth": {
         "identityProviders": {
