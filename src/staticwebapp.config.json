@@ -5,8 +5,9 @@
             "rewrite": "/.auth/login/aad"
         },
         {
-            "route": "*",
-            "allowedRoles": [ "authenticated" ]
+            "route": "/*",
+            "redirect": "/login",
+            "statusCode": 302
         }
     ],
     "auth": {
