@@ -6,8 +6,7 @@
         },
         {
             "route": "/*",
-            "redirect": "/login",
-            "statusCode": 302
+            "allowedRoles": ["authenticated"]
         }
     ],
     "auth": {
