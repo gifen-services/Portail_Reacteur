@@ -3,30 +3,26 @@
         {
             "route": "/login",
             "rewrite": "/.auth/login/aad"
-        
         },
         {
             "route": "/*",
             "allowedRoles": ["authenticated"]
         }
-        
     ],
-    
-  "responseOverrides": {
-    "401": {
-      "redirect": "/login",
-      "statusCode": 302
-    }
-  },
-
+    "responseOverrides": {
+        "401": {
+            "redirect": "/login",
+            "statusCode": 302
+        }
+    },
     "auth": {
         "identityProviders": {
             "azureActiveDirectory": {
                 "userDetailsClaim": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
                 "registration": {
                     "openIdIssuer": "https://login.microsoftonline.com/e481fbc8-a859-4941-8550-ea6fec76f3a3",
-                    "clientIdSettingName": "d07afbb3-9fb6-41b9-b399-03e602e9d196",
-                    "clientSecretSettingName": "OeD8Q~WgRyrFouVfypH8l9NJKa3.gMSXDa.nCbRp"
+                    "clientIdSettingName": "AZURE_CLIENT_ID",
+                    "clientSecretSettingName": "AZURE_CLIENT_SECRET"
                 },
                 "login": {
                     "loginParameters": [
@@ -38,5 +34,8 @@
     },
     "globalHeaders": {
         "Cache-Control": "no-cache"
-    }
+    },
+    "allowedAudiences": [
+        "api://AZURE_CLIENT_ID"
+    ]
 }
