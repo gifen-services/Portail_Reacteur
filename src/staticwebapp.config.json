@@ -1,50 +1,36 @@
 {
-    "routes": [
-        {
-            "route": "/login",
-            "rewrite": "/.auth/login/aad"
-        },
-        {
-            "route": "/*",
-            "allowedRoles": [
-                "authenticated"
-            ],
-            "allowedClaims": [
-                {
-                    "claim": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
-                    "value": "@gifen.fr"
-                }
-            ]
-            
+  "auth": {
+    "identityProviders": {
+      "azureActiveDirectory": {
+        "clientId": "AZURE_CLIENT_ID",
+        "clientSecretSettingName": "AZURE_CLIENT_SECRET",
+        "tenantId": "AZURE_TENANT_ID",
+        "userDetailsClaim": "email",
+        "login": {
+          "loginParameters": [
+            "resource=https://graph.microsoft.com"
+          ]
         }
+      }
+    },
+    "routes": [
+      {
+        "route": "/login",
+        "rewrite": "/.auth/login/aad"
+      },
+      {
+        "route": "/*",
+        "allowedRoles": ["authenticated"]
+      }
     ],
     "responseOverrides": {
-        "401": {
-            "redirect": "/login",
-            "statusCode": 302
-        }
-    },
-    "auth": {
-        "identityProviders": {
-            "azureActiveDirectory": {
-                "userDetailsClaim": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
-                "registration": {
-                    "openIdIssuer": "https://login.microsoftonline.com/e481fbc8-a859-4941-8550-ea6fec76f3a3",
-                    "clientIdSettingName": "AZURE_CLIENT_ID",
-                    "clientSecretSettingName": "AZURE_CLIENT_SECRET"
-                },
-                "login": {
-                    "loginParameters": [
-                        "resource=https://graph.microsoft.com"
-                    ]
-                }
-            }
-        }
-    },
-    "globalHeaders": {
-        "Cache-Control": "no-cache"
-    },
-    "allowedAudiences": [
-        "api://AZURE_CLIENT_ID"
-    ]
+      "401": {
+        "redirect": "/login",
+        "statusCode": 302
+      }
+    }
+  },
+  "globalHeaders": {
+    "Cache-Control": "no-cache"
+  }
 }
