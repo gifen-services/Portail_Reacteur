@@ -6,7 +6,16 @@
         },
         {
             "route": "/*",
-            "allowedRoles": ["authenticated"]
+            "allowedRoles": [
+                "authenticated"
+            ],
+            "allowedClaims": [
+                {
+                    "claim": "upn",
+                    "value": "@gifen.fr"
+                }
+            ]
+            
         }
     ],
     "responseOverrides": {
