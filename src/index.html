@@ -1,3 +1,5 @@
+
+
 <!doctype html>
 <html lang="fr">
     <head>
@@ -311,226 +313,237 @@
         </div>
 
         <script>
-            // Définition de la structure des données
-            const categories = [
-                {
-                    title: "Ressources Essentielles",
-                    icon: "fas fa-book",
-                    items: [
-                        {
-                            title: "Livret d'accueil",
-                            description:
-                                "Guide complet pour les nouveaux arrivants",
-                            link: "https://sharegifen.sharepoint.com/:p:/s/EquipeGIFEN/EbQBUorh-4BArqFg9c0EFngBEQHqJ-6a8y_aC4Rdq15Txg?e=kPh2bc",
-                        },
-                        {
-                            title: "Site public GIFEN",
-                            description: "Site web officiel du GIFEN",
-                            link: "https://www.gifen.fr/",
-                        },
-                        {
-                            title: "Espace membre",
-                            description: "Accès à l'espace réservé aux membres",
-                            link: "https://espacemembre.gifen.fr/connexion",
-                        },
-                    ],
-                },
-                {
-                    title: "Outils de Travail",
-                    icon: "fas fa-briefcase",
-                    items: [
-                        {
-                            title: "OODRIVE",
-                            description:
-                                "Plateforme sécurisée pour les documents confidentiels",
-                            link: "https://sharing.oodrive.com/auth/ws/gifen/?service=user-home",
-                        },
-                        {
-                            title: "YOOZ",
-                            description:
-                                "Système Yooz pour GIFEN et GIFEN Services",
-                            link: "https://eu1.getyooz.com/auth/realms/yooz/protocol/openid-connect/auth?client_id=yooz-stats&redirect_uri=https%3A%2F%2Feu1.getyooz.com%2F%23%2Fworkspace%2F-2&state=bb510369-ae17-4302-9e71-6cc13a5fe30e&response_mode=fragment&response_type=code&scope=openid&nonce=6189875a-5c13-4001-a349-43a01e11588d",
-                        },
-                        {
-                            title: "Lucca RH",
-                            description: "Gestion des présences et absences",
-                            link: "https://gifen.ilucca.net/identity/login?returnUrl=https%3A%2F%2Fgifen.ilucca.net%2Fwork-locations%2Fschedule%3Forigin%3D2023-12-14",
-                        },
-                        {
-                            title: "Cleemy note de frais",
-                            description: "Gestion des notes de frais",
-                            link: "https://gifen.ilucca.net/identity/login?returnUrl=https%3A%2F%2Fgifen.ilucca.net%2Fcleemy-expenses%2F12%2Fexpenses",
-                        },
-                        {
-                            title: "CRM",
-                            description:
-                                "Gestion des contacts adhérents et prospects",
-                            link: "https://gifen.myyellowboxcrm.com/yellowbox/connect",
-                        },
-                    ],
-                },
-                {
-                    title: "Collaboration",
-                    icon: "fas fa-users",
-                    items: [
-                        {
-                            title: "Équipe GIFEN sous TEAMS",
-                            description: "Accès à la bibliothèque commune",
-                            link: "https://teams.microsoft.com/l/channel/19%3Aa97b98bb0baf44a2be4bd3ca93e66d05%40thread.skype/General?groupId=a4b284bc-f3b2-48e6-939c-8b65d2b8cf14&tenantId=e481fbc8-a859-4941-8550-ea6fec76f3a3",
-                        },
-                        {
-                            title: "ODJ RDV Équipe et pilotage",
-                            description:
-                                "Ordres du jour et documents de pilotage",
-                            link: "https://sharegifen.sharepoint.com/:f:/s/EquipeGIFEN/EhZg3dHZiJpOuZVIIR-vkj8B_9znqXfM8XP30Lm-nR6zfw?e=pG8amT",
-                        },
-                        {
-                            title: "Annuaire des permanents",
-                            description:
-                                "Ordres du jour et documents de pilotage",
-                            link: "https://sharegifen.sharepoint.com/:b:/s/EquipeGIFEN/EQjnztsNekBAlLjyTMBr3fcBtTdWHqLi9N_TeC8y-L7n_w?e=IgU0V4",
-                        },
-                        {
-                            title: "Compléter une donnée filière",
-                            description: "Formulaire pour CARTO ou CRM",
-                            link: "https://forms.office.com/e/muyR3xXEkW",
-                        },
-                    ],
-                },
-                {
-                    title: "Modèles et Templates",
-                    icon: "fas fa-file-alt",
-                    items: [
-                        {
-                            title: "Trame PowerPoint GIFEN",
-                            description: "Template officiel pour présentations",
-                            link: "https://sharegifen.sharepoint.com/:p:/s/EquipeGIFEN/EdBhgm49go1MqW1FRrLWf0sBJyAwl4lm_y_S6mmZOA_5hg?e=o5v9i6",
-                        },
-                        {
-                            title: "Trame Word GIFEN",
-                            description:
-                                "Template officiel pour documents Word",
-                            link: "https://sharegifen.sharepoint.com/:w:/s/EquipeGIFEN/EYAXs8sWGuJIuubbsEmzjIgBl1iW0kSWJdp7f2ZgCnoYog?e=wfynyd",
-                        },
-                        {
-                            title: "Signatures de mail",
-                            description: "Signatures officielles pour emails",
-                            link: "https://sharegifen.sharepoint.com/sites/EquipeGIFEN/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FEquipeGIFEN%2FShared%20Documents%2FGeneral%2F6%5FCommunication%20et%20Marketing%2FOUTILS%20DE%20COM%20%2D%20Pr%C3%A9sentations%20%26%20Trame%20vierge%2FSignature%20de%20mail%2F2024&p=true&ga=1",
-                        },
-                        {
-                            title: "Présentation GIFEN",
-                            description: "Présentation officielle du GIFEN",
-                            link: "https://sharegifen.sharepoint.com/:p:/s/EquipeGIFEN/ETgou_5AP6NHuopn0WcJZlQBPuhKPEJtt8-pQkn2MT_Odg?e=lXxQ3R",
-                        },
-                    ],
-                },
-                
-                {
-                    title: "Intelligence Artificielle",
-                    icon: "fas fa-robot",
-                    items: [
-                        {
-                            title: "ChatGPT",
-                            description: "IA conversationnelle d'OpenAI",
-                            link: "https://chat.openai.com/",
-                        },
-                        {
-                            title: "Claude",
-                            description:
-                                "Assistant IA d'Anthropic, alternative à ChatGPT",
-                            link: "https://claude.ai/",
-                        },
-                        {
-                            title: "Gemini (Google)",
-                            description: "IA conversationnelle de Google",
-                            link: "https://gemini.google.com/app",
-                        },
-                        {
-                            title: "Microsoft Copilot",
-                            description: "Assistant IA de Microsoft",
-                            link: "https://copilot.microsoft.com/",
-                        },
-                    ],
-                },
-            ];
-
-            // Fonction pour générer le HTML des catégories
-            function generateCategoriesHTML() {
-                const categoriesContainer =
-                    document.getElementById("categories");
-                const existingContent = categoriesContainer.innerHTML;
-                categoriesContainer.innerHTML =
-                    categories
-                        .map(
-                            (category) => `
-                <div class="category">
-                    <div class="category-header">
-                        <i class="${category.icon} category-icon"></i>
-                        <h2>${category.title}</h2>
-                    </div>
-                    <div class="category-content">
-                        ${category.items
-                            .map(
-                                (item) => `
-                            <div class="link-item">
-                                <a href="${item.link}" target="_blank" class="link-button" data-title="${item.title}">
-                                    ${item.title}
-                                </a>
-                                <div class="link-description">
-                                    ${item.description}
-                                </div>
-                            </div>
-                        `,
-                            )
-                            .join("")}
-                    </div>
-                </div>
-            `,
-                        )
-                        .join("") + existingContent;
+    // Fonction de vérification de l'authentification
+    async function checkAuthentication() {
+        try {
+            const response = await fetch('/api/validateDomain');
+            if (response.status === 403) {
+                window.location.href = '/.auth/logout?post_logout_redirect_uri=/';
             }
+        } catch (error) {
+            console.error('Erreur lors de la vérification de l'authentification:', error);
+        }
+    }
 
-            // Fonction de recherche améliorée
-            function handleSearch(event) {
-                const searchTerm = event.target.value.toLowerCase().trim();
-                const categories = document.querySelectorAll(".category");
+    // Définition de la structure des données
+    const categories = [
+        {
+            title: "Ressources Essentielles",
+            icon: "fas fa-book",
+            items: [
+                {
+                    title: "Livret d'accueil",
+                    description:
+                        "Guide complet pour les nouveaux arrivants",
+                    link: "https://sharegifen.sharepoint.com/:p:/s/EquipeGIFEN/EbQBUorh-4BArqFg9c0EFngBEQHqJ-6a8y_aC4Rdq15Txg?e=kPh2bc",
+                },
+                {
+                    title: "Site public GIFEN",
+                    description: "Site web officiel du GIFEN",
+                    link: "https://www.gifen.fr/",
+                },
+                {
+                    title: "Espace membre",
+                    description: "Accès à l'espace réservé aux membres",
+                    link: "https://espacemembre.gifen.fr/connexion",
+                },
+            ],
+        },
+        {
+            title: "Outils de Travail",
+            icon: "fas fa-briefcase",
+            items: [
+                {
+                    title: "OODRIVE",
+                    description:
+                        "Plateforme sécurisée pour les documents confidentiels",
+                    link: "https://sharing.oodrive.com/auth/ws/gifen/?service=user-home",
+                },
+                {
+                    title: "YOOZ",
+                    description:
+                        "Système Yooz pour GIFEN et GIFEN Services",
+                    link: "https://eu1.getyooz.com/auth/realms/yooz/protocol/openid-connect/auth?client_id=yooz-stats&redirect_uri=https%3A%2F%2Feu1.getyooz.com%2F%23%2Fworkspace%2F-2&state=bb510369-ae17-4302-9e71-6cc13a5fe30e&response_mode=fragment&response_type=code&scope=openid&nonce=6189875a-5c13-4001-a349-43a01e11588d",
+                },
+                {
+                    title: "Lucca RH",
+                    description: "Gestion des présences et absences",
+                    link: "https://gifen.ilucca.net/identity/login?returnUrl=https%3A%2F%2Fgifen.ilucca.net%2Fwork-locations%2Fschedule%3Forigin%3D2023-12-14",
+                },
+                {
+                    title: "Cleemy note de frais",
+                    description: "Gestion des notes de frais",
+                    link: "https://gifen.ilucca.net/identity/login?returnUrl=https%3A%2F%2Fgifen.ilucca.net%2Fcleemy-expenses%2F12%2Fexpenses",
+                },
+                {
+                    title: "CRM",
+                    description:
+                        "Gestion des contacts adhérents et prospects",
+                    link: "https://gifen.myyellowboxcrm.com/yellowbox/connect",
+                },
+            ],
+        },
+        {
+            title: "Collaboration",
+            icon: "fas fa-users",
+            items: [
+                {
+                    title: "Équipe GIFEN sous TEAMS",
+                    description: "Accès à la bibliothèque commune",
+                    link: "https://teams.microsoft.com/l/channel/19%3Aa97b98bb0baf44a2be4bd3ca93e66d05%40thread.skype/General?groupId=a4b284bc-f3b2-48e6-939c-8b65d2b8cf14&tenantId=e481fbc8-a859-4941-8550-ea6fec76f3a3",
+                },
+                {
+                    title: "ODJ RDV Équipe et pilotage",
+                    description:
+                        "Ordres du jour et documents de pilotage",
+                    link: "https://sharegifen.sharepoint.com/:f:/s/EquipeGIFEN/EhZg3dHZiJpOuZVIIR-vkj8B_9znqXfM8XP30Lm-nR6zfw?e=pG8amT",
+                },
+                {
+                    title: "Annuaire des permanents",
+                    description:
+                        "Ordres du jour et documents de pilotage",
+                    link: "https://sharegifen.sharepoint.com/:b:/s/EquipeGIFEN/EQjnztsNekBAlLjyTMBr3fcBtTdWHqLi9N_TeC8y-L7n_w?e=IgU0V4",
+                },
+                {
+                    title: "Compléter une donnée filière",
+                    description: "Formulaire pour CARTO ou CRM",
+                    link: "https://forms.office.com/e/muyR3xXEkW",
+                },
+            ],
+        },
+        {
+            title: "Modèles et Templates",
+            icon: "fas fa-file-alt",
+            items: [
+                {
+                    title: "Trame PowerPoint GIFEN",
+                    description: "Template officiel pour présentations",
+                    link: "https://sharegifen.sharepoint.com/:p:/s/EquipeGIFEN/EdBhgm49go1MqW1FRrLWf0sBJyAwl4lm_y_S6mmZOA_5hg?e=o5v9i6",
+                },
+                {
+                    title: "Trame Word GIFEN",
+                    description:
+                        "Template officiel pour documents Word",
+                    link: "https://sharegifen.sharepoint.com/:w:/s/EquipeGIFEN/EYAXs8sWGuJIuubbsEmzjIgBl1iW0kSWJdp7f2ZgCnoYog?e=wfynyd",
+                },
+                {
+                    title: "Signatures de mail",
+                    description: "Signatures officielles pour emails",
+                    link: "https://sharegifen.sharepoint.com/sites/EquipeGIFEN/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FEquipeGIFEN%2FShared%20Documents%2FGeneral%2F6%5FCommunication%20et%20Marketing%2FOUTILS%20DE%20COM%20%2D%20Pr%C3%A9sentations%20%26%20Trame%20vierge%2FSignature%20de%20mail%2F2024&p=true&ga=1",
+                },
+                {
+                    title: "Présentation GIFEN",
+                    description: "Présentation officielle du GIFEN",
+                    link: "https://sharegifen.sharepoint.com/:p:/s/EquipeGIFEN/ETgou_5AP6NHuopn0WcJZlQBPuhKPEJtt8-pQkn2MT_Odg?e=lXxQ3R",
+                },
+            ],
+        },
+        
+        {
+            title: "Intelligence Artificielle",
+            icon: "fas fa-robot",
+            items: [
+                {
+                    title: "ChatGPT",
+                    description: "IA conversationnelle d'OpenAI",
+                    link: "https://chat.openai.com/",
+                },
+                {
+                    title: "Claude",
+                    description:
+                        "Assistant IA d'Anthropic, alternative à ChatGPT",
+                    link: "https://claude.ai/",
+                },
+                {
+                    title: "Gemini (Google)",
+                    description: "IA conversationnelle de Google",
+                    link: "https://gemini.google.com/app",
+                },
+                {
+                    title: "Microsoft Copilot",
+                    description: "Assistant IA de Microsoft",
+                    link: "https://copilot.microsoft.com/",
+                },
+            ],
+        },
+    ];
 
-                categories.forEach((category) => {
-                    const categoryTitle = category
-                        .querySelector(".category-header h2")
-                        .textContent.toLowerCase();
-                    const linkItems = category.querySelectorAll(".link-item");
-                    let hasVisibleItems = false;
+    // Fonction pour générer le HTML des catégories
+    function generateCategoriesHTML() {
+        const categoriesContainer =
+            document.getElementById("categories");
+        const existingContent = categoriesContainer.innerHTML;
+        categoriesContainer.innerHTML =
+            categories
+                .map(
+                    (category) => `
+        <div class="category">
+            <div class="category-header">
+                <i class="${category.icon} category-icon"></i>
+                <h2>${category.title}</h2>
+            </div>
+            <div class="category-content">
+                ${category.items
+                    .map(
+                        (item) => `
+                    <div class="link-item">
+                        <a href="${item.link}" target="_blank" class="link-button" data-title="${item.title}">
+                            ${item.title}
+                        </a>
+                        <div class="link-description">
+                            ${item.description}
+                        </div>
+                    </div>
+                `,
+                    )
+                    .join("")}
+            </div>
+        </div>
+    `,
+                )
+                .join("") + existingContent;
+    }
 
-                    linkItems.forEach((item) => {
-                        const title = item
-                            .querySelector(".link-button")
-                            .dataset.title.toLowerCase();
-                        const description = item
-                            .querySelector(".link-description")
-                            .textContent.toLowerCase();
+    // Fonction de recherche améliorée
+    function handleSearch(event) {
+        const searchTerm = event.target.value.toLowerCase().trim();
+        const categories = document.querySelectorAll(".category");
 
-                        // Recherche dans le titre de la catégorie, le titre du lien et la description
-                        const isMatch =
-                            categoryTitle.includes(searchTerm) ||
-                            title.includes(searchTerm) ||
-                            description.includes(searchTerm);
+        categories.forEach((category) => {
+            const categoryTitle = category
+                .querySelector(".category-header h2")
+                .textContent.toLowerCase();
+            const linkItems = category.querySelectorAll(".link-item");
+            let hasVisibleItems = false;
 
-                        item.classList.toggle("hidden", !isMatch);
-                        if (isMatch) hasVisibleItems = true;
-                    });
+            linkItems.forEach((item) => {
+                const title = item
+                    .querySelector(".link-button")
+                    .dataset.title.toLowerCase();
+                const description = item
+                    .querySelector(".link-description")
+                    .textContent.toLowerCase();
 
-                    category.classList.toggle("hidden", !hasVisibleItems);
-                });
-            }
+                // Recherche dans le titre de la catégorie, le titre du lien et la description
+                const isMatch =
+                    categoryTitle.includes(searchTerm) ||
+                    title.includes(searchTerm) ||
+                    description.includes(searchTerm);
 
-            // Initialisation
-            document.addEventListener("DOMContentLoaded", () => {
-                generateCategoriesHTML();
-                document
-                    .getElementById("searchBox")
-                    .addEventListener("input", handleSearch);
+                item.classList.toggle("hidden", !isMatch);
+                if (isMatch) hasVisibleItems = true;
             });
-        </script>
+
+            category.classList.toggle("hidden", !hasVisibleItems);
+        });
+    }
+
+    // Initialisation
+    document.addEventListener("DOMContentLoaded", async () => {
+        await checkAuthentication();
+        generateCategoriesHTML();
+        document.getElementById("searchBox").addEventListener("input", handleSearch);
+    });
+</script>
     </body>
 </html>
