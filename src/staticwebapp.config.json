@@ -11,8 +11,8 @@
         "userDetailsClaim": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
         "registration": {
           "openIdIssuer": "https://login.microsoftonline.com/e481fbc8-a859-4941-8550-ea6fec76f3a3",
-          "clientIdSettingName": "d07afbb3-9fb6-41b9-b399-03e602e9d196",
-          "clientSecretSettingName": "GCc8Q~1aH7-GYPsNaEDdYuwBMjA5.j2rAFT7ec-C"
+          "clientIdSettingName": "<AZURE_CLIENT_ID>",
+          "clientSecretSettingName": "<AZURE_CLIENT_SECRET>"
         }
       }
     }
