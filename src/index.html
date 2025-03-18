@@ -304,8 +304,73 @@
                         class=""
                     />
                     <p style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 0.3rem;">Besoin d'assistance ?</p>
-                    <a href="mailto:support@gifen.fr" style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; text-decoration: none; font-weight: 500; font-size: 1.4rem; margin-bottom: 0.3rem; transition: color 0.3s ease;">support@gifen.fr</a>
-                    <a href="tel:0456958569" style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; text-decoration: none; font-weight: 500; font-size: 1.4rem; margin-bottom: 1rem; transition: color 0.3s ease;">01 70 83 85 30</a>
+
+                    <style>
+  .email-link {
+    position: relative;
+    padding-left: 1.8rem;
+    transition: all 0.3s ease;
+  }
+  
+  .email-link .mail-icon {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+  }
+  
+  .email-link:hover .mail-icon {
+    transform: translate(-5px, -10px) rotate(-10deg);
+    color: var(--secondary-color);
+  }
+  
+  .email-link:hover {
+    color: var(--secondary-color);
+  }
+</style>
+
+<a href="mailto:support@gifen.fr" class="email-link" style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; text-decoration: none; font-weight: 500; font-size: 1.4rem; margin-bottom: 0.3rem;">
+  <i class="fas fa-envelope mail-icon"></i>
+  support@gifen.fr
+</a>
+<style>
+    .phone-link {
+      position: relative;
+      padding-left: 1.8rem;
+      transition: all 0.3s ease;
+    }
+    
+    .phone-link .phone-icon {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: all 0.3s ease;
+    }
+    
+    @keyframes ringing {
+      0% { transform: translateY(-50%) rotate(0deg); }
+      25% { transform: translateY(-50%) rotate(10deg); }
+      50% { transform: translateY(-50%) rotate(0deg); }
+      75% { transform: translateY(-50%) rotate(-10deg); }
+      100% { transform: translateY(-50%) rotate(0deg); }
+    }
+    
+    .phone-link:hover .phone-icon {
+      animation: ringing 0.5s infinite;
+      color: var(--secondary-color);
+    }
+    
+    .phone-link:hover {
+      color: var(--secondary-color);
+    }
+  </style>
+  
+  <a href="tel:0456958569" class="phone-link" style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; text-decoration: none; font-weight: 500; font-size: 1.4rem; margin-bottom: 1rem;">
+    <i class="fas fa-phone phone-icon"></i>
+    04 56 95 85 69
+  </a>
                 </div>
             </div>
         </div>
