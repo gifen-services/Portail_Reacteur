@@ -273,6 +273,22 @@
                 font-weight: 600;
                 font-size: 31px;
             }
+
+            .badge-new {
+                display: inline-block;
+                background: var(--secondary-color);
+                color: white;
+                font-size: 0.65rem;
+                font-weight: 700;
+                padding: 0.15rem 0.5rem;
+                border-radius: 999px;
+                margin-left: auto;
+                margin-right: 0.5rem;
+                letter-spacing: 0.03em;
+                text-transform: uppercase;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
         </style>
     </head>
     <body>
@@ -398,6 +414,24 @@
                             description: "Accès à l'espace réservé aux membres",
                             link: "https://espacemembre.gifen.fr/connexion",
                         },
+                        {
+                            title: "Nouvel espace membre",
+                            description: "Nouvel espace réservé aux membres GIFEN",
+                            link: "https://espace-membres.gifen.fr/",
+                            isNew: true,
+                        },
+                        {
+                            title: "CARTO",
+                            description: "Cartographie de la filière nucléaire",
+                            link: "https://carto.gifen.fr/",
+                            isNew: true,
+                        },
+                        {
+                            title: "Formulaire membres",
+                            description: "Formulaire en ligne pour les membres",
+                            link: "https://forms.office.com/Pages/ResponsePage.aspx?id=yPuB5FmoQUmFUOpv7Hbzoyp3jsRg3HJHs796Fyw8UTVUNkRWMTlYWkRJSUM3NzdPRVBIN1FVS1paRCQlQCN0PWcu",
+                            isNew: true,
+                        },
                     ],
                 },
                 {
@@ -501,29 +535,32 @@
                 },
                 
                 {
-                    title: "Intelligence Artificielle",
-                    icon: "fas fa-robot",
+                    title: "Documentation et Tutos",
+                    icon: "fas fa-graduation-cap",
                     items: [
                         {
-                            title: "ChatGPT",
-                            description: "IA conversationnelle d'OpenAI",
-                            link: "https://chat.openai.com/",
+                            title: "Tuto robots IA sous Teams",
+                            description: "Présentation et prise en main des robots IA sous Microsoft Teams",
+                            link: "https://sharegifen.sharepoint.com/:p:/s/EquipeGIFEN/IQBjJCYA1LPtSrYnEKUMnhV0AdsL1ymRh76-XYOM-xAPQ40?e=KsJjsx",
+                            isNew: true,
                         },
                         {
-                            title: "Claude",
-                            description:
-                                "Assistant IA d'Anthropic, alternative à ChatGPT",
-                            link: "https://claude.ai/",
+                            title: "Tuto Copilot : avantages et limites",
+                            description: "Formation Copilot GIFEN — usages, bonnes pratiques et limites",
+                            link: "https://sharegifen.sharepoint.com/:p:/s/EquipeGIFEN/IQBRdsipN-e4Rqizr5_u9HI7Ae3mhB73gakUrP9hw8rLbuA?e=RaWukx",
+                            isNew: true,
                         },
                         {
-                            title: "Gemini (Google)",
-                            description: "IA conversationnelle de Google",
-                            link: "https://gemini.google.com/app",
+                            title: "Utiliser l'IA au sein du GIFEN : droits et devoirs",
+                            description: "Référentiel 2025 — cadre d'usage de l'IA, droits et obligations des permanents",
+                            link: "https://sharegifen.sharepoint.com/:b:/s/EquipeGIFEN/IQCui2ynJux0QLonttUNafvoAabjFD105Y-4ltmYVX-vrqs?e=QxWxvs",
+                            isNew: true,
                         },
                         {
-                            title: "Microsoft Copilot",
-                            description: "Assistant IA de Microsoft",
-                            link: "https://copilot.microsoft.com/",
+                            title: "Charte SI",
+                            description: "Charte du Système d'Information du GIFEN",
+                            link: "/bientot.html",
+                            isNew: true,
                         },
                     ],
                 },
@@ -549,7 +586,7 @@
                                 (item) => `
                             <div class="link-item">
                                 <a href="${item.link}" target="_blank" class="link-button" data-title="${item.title}">
-                                    ${item.title}
+                                    ${item.title}${item.isNew ? '<span class="badge-new">Nouveau</span>' : ''}
                                 </a>
                                 <div class="link-description">
                                     ${item.description}

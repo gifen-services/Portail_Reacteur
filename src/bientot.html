@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Page en cours de préparation — GIFEN</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="shortcut icon" href="logo-gifen (256x256).png">
+        <style>
+            :root {
+                --primary-color: #1b3668;
+                --secondary-color: #e31e24;
+                --background: #f0f4f8;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Poppins', system-ui, sans-serif;
+                background: var(--background);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .card {
+                background: white;
+                border-radius: 1.5rem;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+                padding: 3rem 4rem;
+                max-width: 560px;
+                width: 100%;
+                border-top: 6px solid var(--secondary-color);
+            }
+
+            .logo {
+                width: 80px;
+                margin-bottom: 1.5rem;
+            }
+
+            .icon-wrap {
+                width: 72px;
+                height: 72px;
+                background: linear-gradient(135deg, var(--primary-color), #2b6cb0);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 1.5rem;
+            }
+
+            .icon-wrap i {
+                font-size: 2rem;
+                color: white;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: var(--primary-color);
+                margin-bottom: 0.75rem;
+                line-height: 1.2;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                color: #4a5568;
+                line-height: 1.7;
+                margin-bottom: 2rem;
+            }
+
+            .back-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                background: var(--primary-color);
+                color: white;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.95rem;
+                padding: 0.75rem 1.75rem;
+                border-radius: 0.6rem;
+                transition: background 0.2s ease, transform 0.2s ease;
+            }
+
+            .back-btn:hover {
+                background: var(--secondary-color);
+                transform: translateY(-2px);
+            }
+
+            .footer-note {
+                margin-top: 2rem;
+                font-size: 0.8rem;
+                color: #a0aec0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <img src="logo-gifen (256x256).png" alt="Logo GIFEN" class="logo" />
+
+            <div class="icon-wrap">
+                <i class="fas fa-tools"></i>
+            </div>
+
+            <h1>Page en cours de préparation</h1>
+
+            <p class="subtitle">
+                Ce document sera bientôt disponible.<br>
+                Merci de votre patience.
+            </p>
+
+            <a href="/" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Retour au portail
+            </a>
+
+            <p class="footer-note">Portail permanents GIFEN</p>
+        </div>
+    </body>
+</html>
