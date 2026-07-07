@@ -338,6 +338,30 @@
                     <p style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 0.3rem;">Besoin d'assistance ?</p>
 
                     <style>
+                      @keyframes pulse-attention {
+                        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(227, 30, 36, 0.45); }
+                        50% { transform: scale(1.08); box-shadow: 0 0 0 7px rgba(227, 30, 36, 0); }
+                      }
+                      .badge-attention {
+                        display: inline-block;
+                        background: var(--secondary-color);
+                        color: white;
+                        font-family: 'Poppins', system-ui, sans-serif;
+                        font-size: 0.7rem;
+                        font-weight: 700;
+                        padding: 0.2rem 0.75rem;
+                        border-radius: 999px;
+                        letter-spacing: 0.05em;
+                        text-transform: uppercase;
+                        animation: pulse-attention 1.6s ease-in-out infinite;
+                      }
+                    </style>
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 0.7rem;">
+                      <span class="badge-attention">Nouveau</span>
+                      <span style="color: var(--secondary-color); font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; font-size: 0.9rem; margin-top: 0.3rem; text-align: center;">Nouveau prestataire, coordonnées mises à jour</span>
+                    </div>
+
+                    <style>
   .email-link {
     position: relative;
     padding-left: 1.8rem;
@@ -362,9 +386,9 @@
   }
 </style>
 
-<a href="mailto:support@gifen.fr" class="email-link" style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; text-decoration: none; font-weight: 500; font-size: 1.4rem; margin-bottom: 0.3rem;">
+<a href="mailto:support@numeritek.fr" class="email-link" style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; text-decoration: none; font-weight: 500; font-size: 1.4rem; margin-bottom: 0.3rem;">
   <i class="fas fa-envelope mail-icon"></i>
-  support@gifen.fr
+  support@numeritek.fr
 </a>
 <style>
     .phone-link {
@@ -399,9 +423,9 @@
     }
   </style>
   
-  <a href="tel:01 70 83 85 30" class="phone-link" style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; text-decoration: none; font-weight: 500; font-size: 1.4rem; margin-bottom: 1rem;">
+  <a href="tel:09 87 67 95 35" class="phone-link" style="color: var(--primary-color); font-family: 'Poppins', system-ui, sans-serif; text-decoration: none; font-weight: 500; font-size: 1.4rem; margin-bottom: 1rem;">
     <i class="fas fa-phone phone-icon"></i>
-    01 70 83 85 30
+    09 87 67 95 35
   </a>
                 </div>
             </div>
